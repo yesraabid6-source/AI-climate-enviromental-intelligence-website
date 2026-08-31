@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terra — Climate & Environmental Intelligence</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind Output CSS -->
+  <link rel="stylesheet" href="output.css">
+
+</head>
+<body class="font-sans text-[#24261F] antialiased bg-[#F5F0E4] overflow-x-hidden selection:bg-[#B5654A] selection:text-[#F5F0E4]">
+
+  <!-- ================= PERFECTED NAVBAR ================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#F5F0E4]/95 backdrop-blur-md border-b border-[#24261F]/10 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-9 h-9 flex items-center justify-center bg-[#5C6B4F]/10 rounded-full border border-[#5C6B4F]/20 transition-transform duration-500 group-hover:scale-105">
+          <svg width="24" height="24" viewBox="0 0 30 30" class="shrink-0 transition-transform duration-500 group-hover:rotate-90">
+            <circle cx="15" cy="15" r="13" fill="none" stroke="#5C6B4F" stroke-width="1.8" opacity="0.6"/>
+            <circle cx="15" cy="15" r="8" fill="none" stroke="#5C6B4F" stroke-width="1.8" opacity="0.85"/>
+            <circle cx="15" cy="15" r="4" fill="#B5654A"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-2xl font-bold tracking-tight text-[#24261F] leading-none">GeoPulse</span>
+          <span class="font-mono text-[9px] uppercase tracking-widest text-[#3E4A36] font-semibold mt-0.5">Earth Intel</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-[#24261F]/80">
+        <a href="#layers" class="hover:text-[#B5654A] transition-colors py-1">Risk Layers</a>
+        <a href="#map" class="hover:text-[#B5654A] transition-colors py-1">Live Terrain Map</a>
+        <a href="#satellite" class="hover:text-[#B5654A] transition-colors py-1">Earth Observation</a>
+        <a href="#trends" class="hover:text-[#B5654A] transition-colors py-1">Climate Trends</a>
+        <a href="#insights" class="hover:text-[#B5654A] transition-colors py-1">AI Insights</a>
+      </nav>
+
+      <!-- Desktop Action Buttons -->
+      <div class="hidden sm:flex items-center gap-3 shrink-0">
+        <button onclick="openDemoModal()" class="text-xs font-mono font-medium text-[#24261F]/80 hover:text-[#24261F] bg-[#FAF7F0] border border-[#24261F]/15 px-3.5 py-2 rounded-full flex items-center gap-2 transition-all">
+          <span>Telemetry Live</span>
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+        </button>
+        <a href="#map" class="text-sm font-medium bg-[#24261F] text-[#F5F0E4] px-5 py-2 rounded-full hover:bg-[#3E4A36] hover:shadow-md transition-all duration-300">
+          Explore Map
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="menuBtn" class="lg:hidden p-2.5 rounded-xl text-[#24261F] hover:bg-[#24261F]/5 focus:outline-none transition-colors" aria-label="Toggle menu">
+        <svg id="menuIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#24261F]/10 bg-[#F5F0E4] px-6 py-5 shadow-2xl transition-all duration-300">
+      <div class="flex flex-col gap-4 text-base font-medium">
+        <a href="#layers" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">Risk Layers</a>
+        <a href="#map" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">Live Terrain Map</a>
+        <a href="#satellite" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">Earth Observation</a>
+        <a href="#trends" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">Climate Trends</a>
+        <a href="#insights" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">AI Insights</a>
+        
+        <div class="pt-4 border-t border-[#24261F]/10 flex flex-col gap-3">
+          <button onclick="openDemoModal()" class="w-full text-center text-xs font-mono font-medium text-[#24261F] bg-[#FAF7F0] border border-[#24261F]/20 py-2.5 rounded-full flex items-center justify-center gap-2">
+            <span>Orbital Feed: ONLINE</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          </button>
+          <a href="#map" class="mobile-nav-link text-center text-sm font-medium bg-[#24261F] text-[#F5F0E4] py-2.5 rounded-full hover:bg-[#3E4A36]">
+            Open Live Map
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden contour-bg">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 relative">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5C6B4F]/10 border border-[#5C6B4F]/20">
+            <span class="w-2 h-2 rounded-full bg-[#5C6B4F] animate-ping"></span>
+            <p class="font-mono text-xs uppercase font-semibold text-[#3E4A36] tracking-wider">Environmental Intelligence Platform</p>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-[#24261F] font-semibold">
+            Read the ground<br class="hidden sm:block">
+            <span class="italic text-[#B5654A] font-normal">before it shifts.</span>
+          </h1>
+
+          <p class="text-lg md:text-xl text-[#24261F]/75 max-w-2xl leading-relaxed font-normal">
+            GeoPulse fuses satellite radar, in-situ sensor networks, and predictive neural hydrology into one living terrain — transforming flood, wildfire, and atmospheric risk into visible, actionable foresight.
+          </p>
+
+          <!-- CTAs -->
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#map" class="bg-[#B5654A] text-[#F5F0E4] px-7 py-3.5 rounded-full text-sm font-medium hover:bg-[#8F4C36] transition-all duration-300 shadow-md inline-flex items-center gap-2">
+              <span>Explore live terrain map</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <button onclick="openDemoModal()" class="border border-[#24261F]/25 bg-[#FAF7F0]/60 backdrop-blur-sm text-[#24261F] px-6 py-3.5 rounded-full text-sm font-medium hover:border-[#24261F] hover:bg-[#F5F0E4] transition-all duration-300">
+              Request Telemetry Access
+            </button>
+          </div>
+
+          <!-- Telemetry Stats -->
+          <div class="pt-8 border-t border-[#24261F]/15 grid grid-cols-2 sm:grid-cols-4 gap-6">
+            <div>
+              <p class="font-serif text-3xl font-bold text-[#B5654A]">4.2M</p>
+              <p class="text-xs font-mono text-[#24261F]/65 mt-1">km² scanned daily</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-[#3E4A36]">118</p>
+              <p class="text-xs font-mono text-[#24261F]/65 mt-1">active sensor basins</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-[#B5654A]">96.4%</p>
+              <p class="text-xs font-mono text-[#24261F]/65 mt-1">hydro-model accuracy</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-[#3E4A36]">6 hr</p>
+              <p class="text-xs font-mono text-[#24261F]/65 mt-1">wildfire refresh cycle</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Satellite HUD Card -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden border border-[#24261F]/15 bg-[#24261F] text-[#F5F0E4] shadow-2xl group">
+            <div class="relative h-80 sm:h-96 w-full overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80" 
+                alt="Satellite terrain imagery" 
+                class="w-full h-full object-cover img-zoom opacity-80"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#24261F] via-[#24261F]/40 to-transparent"></div>
+              
+              <!-- Radar Vector Overlay -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-40" viewBox="0 0 400 350">
+                <circle cx="210" cy="160" r="45" fill="none" stroke="#B5654A" stroke-width="1.5" stroke-dasharray="4 4" class="radar-ring" />
+                <circle cx="210" cy="160" r="18" fill="rgba(181, 101, 74, 0.25)" stroke="#B5654A" stroke-width="2" />
+                <line x1="210" y1="130" x2="210" y2="190" stroke="#FAF7F0" stroke-width="1" opacity="0.6"/>
+                <line x1="180" y1="160" x2="240" y2="160" stroke="#FAF7F0" stroke-width="1" opacity="0.6"/>
+                <text x="225" y="150" fill="#FAF7F0" font-size="9" font-family="monospace" font-weight="600">TARGET BASIN #7</text>
+              </svg>
+
+              <!-- Floating Top Badge -->
+              <div class="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#24261F]/80 backdrop-blur-md border border-[#F5F0E4]/20 text-[10px] font-mono text-[#E7DCC4]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  SENTINEL-2 SAR MULTISPECTRAL
+                </span>
+                <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-[#F5F0E4]/10 backdrop-blur text-[#F5F0E4]/80">
+                  24.89° N, 89.12° E
+                </span>
+              </div>
+
+              <!-- Floating Telemetry Bar -->
+              <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-[#24261F]/85 backdrop-blur-md border border-[#F5F0E4]/15 space-y-2">
+                <div class="flex items-center justify-between text-xs font-mono">
+                  <span class="text-[#E7DCC4]/70">Sundari Basin Hydrology</span>
+                  <span class="text-[#B5654A] font-bold">RISK INDEX: 78/100</span>
+                </div>
+                <div class="w-full bg-[#F5F0E4]/10 rounded-full h-1.5 overflow-hidden">
+                  <div class="bg-gradient-to-r from-[#5C6B4F] to-[#B5654A] h-full w-[78%] rounded-full"></div>
+                </div>
+                <div class="flex justify-between text-[10px] font-mono text-[#F5F0E4]/50 pt-0.5">
+                  <span>Soil Saturation: 88.4%</span>
+                  <span>Runoff Delta: +3.2 m³/s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTOUR DIVIDER -->
+  <div class="contour-divider"></div>
+
+  <!-- SECTION 1: RISK LAYERS -->
+  <section id="layers" class="bg-[#F5F0E4] py-20 md:py-28 relative">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs uppercase font-semibold text-[#3E4A36] tracking-wider mb-3">Multi-Modal Modeling</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-[#24261F] font-semibold leading-tight">
+          One GeoPulse, four ways of reading danger.
+        </h2>
+        <p class="mt-4 text-[#24261F]/70 leading-relaxed">
+          Every layer is modeled independently via satellite radar, optical spectrography, and local IoT sensors — then projected onto high-precision elevation meshes to reveal where risks compound.
+        </p>
+      </div>
+
+      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Card 1: Flood Risk -->
+        <div class="group bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative h-48 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=700&q=80" 
+              alt="Flood river basin hydrology" 
+              class="w-full h-full object-cover img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#24261F]/70 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-[#24261F]/80 backdrop-blur px-2.5 py-1 rounded text-[10px] font-mono text-[#E7DCC4] font-medium">
+              HYDROLOGY
+            </span>
+            <span class="absolute bottom-3 right-3 text-xs font-mono font-bold text-[#F5F0E4] flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+              96.4% Acc.
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2">
+                <svg width="22" height="22" viewBox="0 0 30 30" class="shrink-0"><path d="M4 20 Q9 14 14 20 T24 20" stroke="#5C6B4F" stroke-width="2.2" fill="none"/><path d="M4 24 Q9 18 14 24 T24 24" stroke="#5C6B4F" stroke-width="2.2" fill="none" opacity="0.5"/></svg>
+                <h3 class="font-serif text-xl font-bold text-[#24261F]">Flood Risk</h3>
+              </div>
+              <p class="text-sm text-[#24261F]/70 leading-relaxed">
+                Rainfall, river gauge networks, and synthetic aperture radar (SAR) combine to forecast drainage basins before water rises.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#24261F]/10 flex items-center justify-between text-xs font-mono text-[#3E4A36] font-medium">
+              <span>Sub-surface radar</span>
+              <span>+12h lead time</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Wildfire Risk -->
+        <div class="group bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative h-48 overflow-hidden">
+            <img 
+             src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=80" 
+              alt="Wildfire canopy fuel moisture" 
+              class="w-full h-full object-cover img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#24261F]/70 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-[#24261F]/80 backdrop-blur px-2.5 py-1 rounded text-[10px] font-mono text-[#E7DCC4] font-medium">
+              THERMAL / FUEL
+            </span>
+            <span class="absolute bottom-3 right-3 text-xs font-mono font-bold text-[#F5F0E4] flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-[#B5654A] animate-pulse"></span>
+              6h Refresh
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2">
+                <svg width="22" height="22" viewBox="0 0 30 30" class="shrink-0"><path d="M15 5 C15 12 9 13 9 19 C9 23.4 11.7 26 15 26 C18.3 26 21 23.4 21 19 C21 13 15 12 15 5Z" stroke="#B5654A" stroke-width="2.2" fill="none"/></svg>
+                <h3 class="font-serif text-xl font-bold text-[#24261F]">Wildfire Risk</h3>
+              </div>
+              <p class="text-sm text-[#24261F]/70 leading-relaxed">
+                Fuel dryness, canopy temperature, and wind vector modeling calculate ignition probability and spread rates by the hour.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#24261F]/10 flex items-center justify-between text-xs font-mono text-[#B5654A] font-medium">
+              <span>FLIR Infrared</span>
+              <span>Vector spread</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Air Quality -->
+        <div class="group bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative h-48 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=80" 
+              alt="Atmospheric haze and particulate" 
+              class="w-full h-full object-cover img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#24261F]/70 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-[#24261F]/80 backdrop-blur px-2.5 py-1 rounded text-[10px] font-mono text-[#E7DCC4] font-medium">
+              ATMOSPHERE
+            </span>
+            <span class="absolute bottom-3 right-3 text-xs font-mono font-bold text-[#F5F0E4] flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              PM2.5 / O₃
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2">
+                <svg width="22" height="22" viewBox="0 0 30 30" class="shrink-0"><circle cx="15" cy="15" r="4" stroke="#5C6B4F" stroke-width="2" fill="none"/><circle cx="15" cy="15" r="9" stroke="#5C6B4F" stroke-width="1.5" fill="none" opacity="0.5"/><circle cx="15" cy="15" r="13" stroke="#5C6B4F" stroke-width="1.2" fill="none" opacity="0.3"/></svg>
+                <h3 class="font-serif text-xl font-bold text-[#24261F]">Air Quality</h3>
+              </div>
+              <p class="text-sm text-[#24261F]/70 leading-relaxed">
+                Optical particulate detection, inversion layer physics, and wind drift forecast harmful aerosols 48 hours in advance.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#24261F]/10 flex items-center justify-between text-xs font-mono text-[#3E4A36] font-medium">
+              <span>Spectrometry</span>
+              <span>48h Forecast</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Climate Trend -->
+        <div class="group bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative h-48 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80" 
+              alt="Multi-decade terrain shift" 
+              class="w-full h-full object-cover img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#24261F]/70 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-[#24261F]/80 backdrop-blur px-2.5 py-1 rounded text-[10px] font-mono text-[#E7DCC4] font-medium">
+              CLIMATE BASELINE
+            </span>
+            <span class="absolute bottom-3 right-3 text-xs font-mono font-bold text-[#F5F0E4] flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              30-Year Trend
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2">
+                <svg width="22" height="22" viewBox="0 0 30 30" class="shrink-0"><path d="M4 22 L11 12 L16 17 L26 6" stroke="#B5654A" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h3 class="font-serif text-xl font-bold text-[#24261F]">Climate Trend</h3>
+              </div>
+              <p class="text-sm text-[#24261F]/70 leading-relaxed">
+                Multi-decade CMIP6 climate models trace temperature drift, precipitation shift, and drought frequency across 2020–2050.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#24261F]/10 flex items-center justify-between text-xs font-mono text-[#B5654A] font-medium">
+              <span>CMIP6 / IPCC</span>
+              <span>2020–2050</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE LIVE TERRAIN MAP -->
+  <section id="map" class="bg-[#24261F] text-[#F5F0E4] py-24 md:py-30 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 relative">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="font-mono text-xs uppercase font-semibold text-[#C98468] tracking-wider mb-3">Live GeoPulse Map & Telemetry</p>
+          <h2 class="font-serif text-3xl md:text-5xl font-semibold leading-tight max-w-2xl">
+            Toggle a layer. Drag the year. Watch the risk move.
+          </h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-mono text-[#E7DCC4]/70">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>STREAMING 12 SATELLITE NODES</span>
+        </div>
+      </div>
+
+      <!-- Layer Switcher Buttons -->
+      <div class="mt-10 flex flex-wrap gap-3" id="layerChips">
+        <button data-layer="flood" class="layer-chip active border border-[#F5F0E4]/25 rounded-full px-5 py-2.5 text-sm font-medium flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#5C7FB5]"></span>
+          <span>Flood Hydrology</span>
+        </button>
+        <button data-layer="fire" class="layer-chip border border-[#F5F0E4]/25 rounded-full px-5 py-2.5 text-sm font-medium flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#B5654A]"></span>
+          <span>Wildfire Thermal</span>
+        </button>
+        <button data-layer="air" class="layer-chip border border-[#F5F0E4]/25 rounded-full px-5 py-2.5 text-sm font-medium flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#A8B268]"></span>
+          <span>Air Particulate</span>
+        </button>
+        <button data-layer="climate" class="layer-chip border border-[#F5F0E4]/25 rounded-full px-5 py-2.5 text-sm font-medium flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#7C8A6A]"></span>
+          <span>Climate Baseline</span>
+        </button>
+      </div>
+
+      <!-- Map Canvas & Readouts -->
+      <div class="mt-8 grid lg:grid-cols-[1fr_320px] gap-8 items-start">
+        
+        <!-- Interactive Map Surface -->
+        <div class="relative rounded-3xl overflow-hidden border border-[#F5F0E4]/15 aspect-[4/3] md:aspect-[16/9] shadow-2xl bg-[#161711]">
+          <img 
+            id="mapSatelliteBg"
+            src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=1200&q=80" 
+            alt="Satellite Terrain Map Layer" 
+            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-60"
+          />
+
+          <div class="absolute inset-0 bg-[#24261F]/50 mix-blend-multiply"></div>
+
+          <!-- SVG Topographical Lines & Heatmaps -->
+          <svg viewBox="0 0 800 450" class="absolute inset-0 w-full h-full">
+            <g fill="none" stroke="#FAF7F0" stroke-width="1.2" opacity="0.35">
+              <path d="M-20,80 C120,40 260,120 400,70 C540,20 660,100 820,60"/>
+              <path d="M-20,140 C120,100 260,180 400,130 C540,80 660,160 820,120"/>
+              <path d="M-20,200 C120,160 260,240 400,190 C540,140 660,220 820,180"/>
+              <path d="M-20,260 C120,220 260,300 400,250 C540,200 660,280 820,240"/>
+              <path d="M-20,320 C120,280 260,360 400,310 C540,260 660,340 820,300"/>
+              <path d="M-20,380 C120,340 260,420 400,370 C540,320 660,400 820,360"/>
+            </g>
+
+            <!-- Heatmap Risk Zones -->
+            <g id="riskZones">
+              <ellipse cx="230" cy="180" rx="95" ry="60" id="z1" fill="#5C7FB5" opacity="0.6"/>
+              <ellipse cx="470" cy="260" rx="130" ry="75" id="z2" fill="#5C7FB5" opacity="0.5"/>
+              <ellipse cx="610" cy="140" rx="80" ry="50" id="z3" fill="#5C7FB5" opacity="0.4"/>
+              <ellipse cx="330" cy="340" rx="90" ry="45" id="z4" fill="#5C7FB5" opacity="0.35"/>
+            </g>
+
+            <!-- Interactive Sensor Marker Pins -->
+            <g transform="translate(230, 180)">
+              <circle r="7" fill="#B5654A" class="animate-ping" opacity="0.7"/>
+              <circle r="4" fill="#FAF7F0"/>
+            </g>
+            <g transform="translate(470, 260)">
+              <circle r="6" fill="#B5654A" class="animate-ping" opacity="0.7"/>
+              <circle r="3.5" fill="#FAF7F0"/>
+            </g>
+          </svg>
+
+          <!-- Status Overlays -->
+          <div class="absolute top-4 left-4 flex items-center gap-2 bg-[#24261F]/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-[#F5F0E4]/20 font-mono text-xs tracking-wide" id="mapLegend">
+            <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+            <span>FLOOD RISK — live predictive hydro model</span>
+          </div>
+
+          <div class="absolute bottom-4 right-4 bg-[#24261F]/85 backdrop-blur-md px-4 py-2 rounded-xl border border-[#F5F0E4]/20 font-mono text-sm font-bold text-[#E7DCC4] flex items-center gap-2">
+            <span class="text-[#F5F0E4]/50 text-xs">TIMELINE:</span>
+            <span id="mapYear">2026</span>
+          </div>
+        </div>
+
+        <!-- Right Readout Card & Slider -->
+        <div class="flex flex-col gap-6">
+          
+          <!-- Focus Region with Snapshot -->
+          <div class="border border-[#F5F0E4]/15 rounded-3xl p-6 bg-[#34362C]/60 backdrop-blur-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase text-[#E7DCC4]/60">Region Focus</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">MONITORED</span>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <img 
+                id="regionThumbnail"
+                src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=150&q=80" 
+                alt="Sundari River Basin snapshot" 
+                class="w-16 h-16 rounded-2xl object-cover border border-[#F5F0E4]/20 shrink-0"
+              />
+              <div>
+                <p class="font-serif text-xl font-bold leading-tight">Sundari River Basin</p>
+                <p class="text-xs font-mono text-[#F5F0E4]/60 mt-1">24.89° N, 89.12° E</p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#F5F0E4]/10">
+              <p class="text-xs text-[#F5F0E4]/60">Composite Hazard Score</p>
+              <div class="flex items-baseline gap-3 mt-1">
+                <p class="font-serif text-5xl font-bold text-[#C98468]" id="riskScore">72</p>
+                <span class="text-xs font-mono text-[#F5F0E4]/50">/ 100</span>
+              </div>
+              <p class="text-xs font-medium text-[#E7DCC4] mt-2 flex items-center gap-1.5" id="riskLabel">
+                <span class="w-2 h-2 rounded-full bg-[#B5654A]"></span>
+                High — soil saturated, monitor runoff
+              </p>
+            </div>
+          </div>
+
+          <!-- Slider Card -->
+          <div class="border border-[#F5F0E4]/15 rounded-3xl p-6 bg-[#34362C]/60 backdrop-blur-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-mono uppercase text-[#E7DCC4]/60">Climate Timeline Slider</p>
+              <span class="text-xs font-mono text-[#C98468] font-bold" id="sliderYearBadge">2026</span>
+            </div>
+            
+            <input 
+              type="range" 
+              min="2020" 
+              max="2050" 
+              value="2026" 
+              step="1" 
+              id="yearSlider" 
+              class="w-full cursor-pointer"
+            />
+
+            <div class="flex justify-between text-[11px] font-mono text-[#F5F0E4]/50">
+              <span>2020</span>
+              <span>2035</span>
+              <span>2050</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: EARTH OBSERVATION GALLERY -->
+  <section id="satellite" class="bg-[#F5F0E4] py-20 md:py-28 relative">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-xs uppercase font-semibold text-[#3E4A36] tracking-wider mb-3">Spectral Bands</p>
+          <h2 class="font-serif text-3xl md:text-4xl text-[#24261F] font-semibold leading-tight max-w-2xl">
+            Seeing beyond visible light into ground truth.
+          </h2>
+        </div>
+        <p class="text-sm text-[#24261F]/70 max-w-md">
+          GeoPulse cross-references 4 distinct spectral bands from orbital radiometers and Synthetic Aperture Radar.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Band 1 -->
+        <div class="group bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+          <div class="relative h-56 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80" 
+              alt="Natural Color Optical" 
+              class="w-full h-full object-cover img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#24261F]/80 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-[#24261F]/80 backdrop-blur px-2.5 py-1 rounded text-[10px] font-mono text-[#E7DCC4]">
+              BAND 4-3-2 • RGB
+            </span>
+            <div class="absolute bottom-3 left-3 right-3 text-[#F5F0E4]">
+              <p class="font-serif text-base font-bold">Natural Color Optical</p>
+              <p class="text-[11px] font-mono text-[#E7DCC4]/80 mt-0.5">10m resolution surface reality</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Band 2 -->
+        <div class="group bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+          <div class="relative h-56 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=80" 
+              alt="NDVI Vegetation" 
+              class="w-full h-full object-cover img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#24261F]/80 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-[#3E4A36] text-[#F5F0E4] backdrop-blur px-2.5 py-1 rounded text-[10px] font-mono">
+              BAND 8-4 • NIR/RED
+            </span>
+            <div class="absolute bottom-3 left-3 right-3 text-[#F5F0E4]">
+              <p class="font-serif text-base font-bold">NDVI Vegetation Index</p>
+              <p class="text-[11px] font-mono text-[#E7DCC4]/80 mt-0.5">Chlorophyll vigor & dieback</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Band 3 -->
+        <div class="group bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+          <div class="relative h-56 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1498084393753-b411b2d26b34?auto=format&fit=crop&w=700&q=80" 
+              alt="Thermal Infrared" 
+              class="w-full h-full object-cover img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#24261F]/80 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-[#B5654A] text-[#F5F0E4] backdrop-blur px-2.5 py-1 rounded text-[10px] font-mono">
+              BAND 10-11 • TIRS
+            </span>
+            <div class="absolute bottom-3 left-3 right-3 text-[#F5F0E4]">
+              <p class="font-serif text-base font-bold">Thermal Infrared FLIR</p>
+              <p class="text-[11px] font-mono text-[#E7DCC4]/80 mt-0.5">Ground thermal signatures</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Band 4 -->
+        <div class="group bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+          <div class="relative h-56 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=700&q=80" 
+              alt="SAR Radar" 
+              class="w-full h-full object-cover img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#24261F]/80 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 bg-[#5C7FB5] text-[#F5F0E4] backdrop-blur px-2.5 py-1 rounded text-[10px] font-mono">
+              C-BAND • SAR RADAR
+            </span>
+            <div class="absolute bottom-3 left-3 right-3 text-[#F5F0E4]">
+              <p class="font-serif text-base font-bold">SAR Water Inundation</p>
+              <p class="text-[11px] font-mono text-[#E7DCC4]/80 mt-0.5">Cloud-penetrating radar</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTOUR DIVIDER -->
+  <div class="contour-divider"></div>
+
+  <!-- SECTION 4: CLIMATE TRENDS -->
+  <section id="trends" class="bg-[#F5F0E4] py-20 md:py-28 relative">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 grid lg:grid-cols-[1fr_1.2fr] gap-12 items-center">
+      
+      <div class="space-y-6">
+        <p class="font-mono text-xs uppercase font-semibold text-[#3E4A36] tracking-wider">Longitudinal Trajectory</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-[#24261F] font-semibold leading-tight">
+          Thirty years of baseline, laid next to today.
+        </h2>
+        <p class="text-[#24261F]/75 leading-relaxed">
+          GeoPulse maintains a rolling multi-decade environmental baseline for every monitored watershed, so temporary seasonal spikes are contextualized against structural climate shifts.
+        </p>
+
+        <div class="space-y-4 pt-2">
+          <div class="flex items-center gap-3 p-3.5 rounded-xl bg-[#FAF7F0] border border-[#24261F]/10">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#B5654A] shrink-0"></span>
+            <div>
+              <p class="text-sm font-semibold text-[#24261F]">Temperature Anomaly Curve</p>
+              <p class="text-xs text-[#24261F]/65">Degrees Celsius above 1990–2020 regional baseline mean</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-xl bg-[#FAF7F0] border border-[#24261F]/10">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#5C6B4F] shrink-0"></span>
+            <div>
+              <p class="text-sm font-semibold text-[#24261F]">Precipitation Variance Index</p>
+              <p class="text-xs text-[#24261F]/65">Standard deviation of runoff volume and storm frequency</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vector Chart -->
+      <div class="bg-[#FAF7F0] border border-[#24261F]/10 rounded-3xl p-6 md:p-8 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-[#24261F]/10 pb-4">
+          <div>
+            <p class="font-serif text-lg font-bold text-[#24261F]">Sundari Basin Climate Horizon</p>
+            <p class="text-xs font-mono text-[#24261F]/60">CMIP6 Ensemble Model Projection (1995–2035)</p>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-[#B5654A]/10 text-[#8F4C36] font-mono text-[11px] font-semibold">
+            SSP2-4.5
+          </span>
+        </div>
+
+        <svg viewBox="0 0 560 270" class="w-full h-auto" id="trendChart">
+          <defs>
+            <linearGradient id="clayGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#B5654A" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#B5654A" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#24261F" stroke-opacity="0.08" stroke-dasharray="2 2">
+            <line x1="45" y1="20" x2="540" y2="20"/>
+            <line x1="45" y1="85" x2="540" y2="85"/>
+            <line x1="45" y1="150" x2="540" y2="150"/>
+            <line x1="45" y1="215" x2="540" y2="215"/>
+          </g>
+          <g font-family="monospace" font-size="10" fill="#24261F" fill-opacity="0.5" text-anchor="end">
+            <text x="38" y="24">+2.5°</text>
+            <text x="38" y="89">+1.5°</text>
+            <text x="38" y="154">+0.5°</text>
+            <text x="38" y="219">0.0°</text>
+          </g>
+          <g font-family="monospace" font-size="10" fill="#24261F" fill-opacity="0.5">
+            <text x="45" y="240">1995</text>
+            <text x="165" y="240">2005</text>
+            <text x="285" y="240">2015</text>
+            <text x="405" y="240">2025</text>
+            <text x="505" y="240">2035*</text>
+          </g>
+          <path d="M45,205 C115,198 155,188 195,175 C235,160 265,155 305,135 C345,115 385,105 425,80 C465,55 505,40 540,18 L540,215 L45,215 Z" fill="url(#clayGrad)" />
+          <path d="M45,205 C115,198 155,188 195,175 C235,160 265,155 305,135 C345,115 385,105 425,80 C465,55 505,40 540,18" fill="none" stroke="#B5654A" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M45,190 C115,180 155,165 195,175 C235,185 265,160 305,168 C345,176 385,150 425,158 C465,166 505,140 540,148" fill="none" stroke="#5C6B4F" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+          <line x1="425" y1="15" x2="425" y2="215" stroke="#24261F" stroke-opacity="0.25" stroke-dasharray="3 4"/>
+          <text x="430" y="30" font-family="monospace" font-size="10" fill="#B5654A" font-weight="600">PROJECTED →</text>
+        </svg>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 5: AI INSIGHTS -->
+  <section id="insights" class="bg-[#F5F0E4] py-20 md:py-28 relative">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs uppercase font-semibold text-[#3E4A36] tracking-wider mb-3">AI Diagnostic Synthesis</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-[#24261F] font-semibold leading-tight">
+          GeoPulse explains what the layers mean, in plain terms.
+        </h2>
+        <p class="mt-4 text-[#24261F]/70 leading-relaxed">
+          Our spatial LLM synthesizes petabytes of raw earth observation telemetry into clear, auditable risk evaluations.
+        </p>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-6">
+        
+        <!-- Insight 1 -->
+        <div class="bg-[#FAF7F0] border border-[#24261F]/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div class="relative h-44 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=600&q=80" 
+              alt="Soil saturation radar scan" 
+              class="w-full h-full object-cover img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#24261F]/70 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#B5654A] text-[#F5F0E4]">
+              92% confidence
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-[#24261F] mb-2">Upstream Soil Saturation</h3>
+              <p class="text-sm text-[#24261F]/80 leading-relaxed">
+                Upstream soil saturation near Sundari Basin has crossed the threshold recorded prior to the 2019 flood event. Runoff response is now critical.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#24261F]/10 flex items-center justify-between text-xs font-mono text-[#B5654A] font-medium">
+              <span>Hydraulic surcharge: HIGH</span>
+              <span>Alert issued</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insight 2 -->
+        <div class="bg-[#FAF7F0] border border-[#24261F]/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div class="relative h-44 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
+              alt="Fuel moisture aerial scan" 
+              class="w-full h-full object-cover img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#24261F]/70 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#3E4A36] text-[#F5F0E4]">
+              87% confidence
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-[#24261F] mb-2">Canopy Moisture Deficit</h3>
+              <p class="text-sm text-[#24261F]/80 leading-relaxed">
+                Live fuel moisture in the eastern ridge corridor has dropped 18% below seasonal averages, shortening the safety window before wildfire ignition.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#24261F]/10 flex items-center justify-between text-xs font-mono text-[#3E4A36] font-medium">
+              <span>Dryness index: 82/100</span>
+              <span>Thermal scan active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insight 3 -->
+        <div class="bg-[#FAF7F0] border border-[#24261F]/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div class="relative h-44 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80" 
+              alt="Inversion layer aerial scan" 
+              class="w-full h-full object-cover img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#24261F]/70 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#B5654A] text-[#F5F0E4]">
+              79% confidence
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-[#24261F] mb-2">Thermal Inversion Trap</h3>
+              <p class="text-sm text-[#24261F]/80 leading-relaxed">
+                A slow-moving nocturnal inversion cap will trap fine particulate matter (PM2.5) below 400m altitude through Thursday morning across valley sectors.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-[#24261F]/10 flex items-center justify-between text-xs font-mono text-[#B5654A] font-medium">
+              <span>AQI Forecast: 154 (Unhealthy)</span>
+              <span>Wind speed: &lt; 2 kt</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CTA -->
+  <section class="bg-[#3E4A36] text-[#F5F0E4] py-20 md:py-28 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6 md:px-10 text-center relative z-10 space-y-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F0E4]/10 border border-[#F5F0E4]/20 text-[#E7DCC4] text-xs font-mono">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        GLOBAL TELEMETRY NETWORK ACTIVE
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-[#F5F0E4]">
+        Put your region on the terrain.
+      </h2>
+      <p class="text-[#F5F0E4]/80 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+        Connect your local sensor feeds or initiate high-resolution satellite baselines — Terra models compound climate hazard for any watershed or airshed.
+      </p>
+      <div class="pt-4 flex flex-wrap justify-center gap-4">
+        <button onclick="openDemoModal()" class="bg-[#B5654A] text-[#F5F0E4] px-8 py-4 rounded-full text-sm font-medium hover:bg-[#8F4C36] transition-all duration-300 shadow-md">
+          Request Platform Access
+        </button>
+        <a href="#map" class="border border-[#F5F0E4]/30 bg-[#F5F0E4]/10 text-[#F5F0E4] px-8 py-4 rounded-full text-sm font-medium hover:bg-[#F5F0E4] hover:text-[#24261F] transition-all duration-300">
+          Explore Live Model
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#24261F] text-[#F5F0E4]/60 py-16 border-t border-[#F5F0E4]/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-12">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+        <div class="col-span-2 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <svg width="26" height="26" viewBox="0 0 30 30">
+              <circle cx="15" cy="15" r="13" fill="none" stroke="#8A9578" stroke-width="1.4" opacity="0.5"/>
+              <circle cx="15" cy="15" r="5" fill="none" stroke="#B5654A" stroke-width="1.6"/>
+            </svg>
+            <span class="font-serif text-2xl font-bold text-[#F5F0E4]">GeoPulse</span>
+          </div>
+          <p class="text-xs text-[#F5F0E4]/60 max-w-sm leading-relaxed">
+            Pioneering next-generation environmental intelligence, predictive hydrogeology, and orbital climate modeling for resilient infrastructure.
+          </p>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <p class="font-mono uppercase font-semibold text-[#E7DCC4]">Hazard Engines</p>
+          <ul class="space-y-2">
+            <li><a href="#layers" class="hover:text-[#F5F0E4] transition-colors">Flood Inundation (SAR)</a></li>
+            <li><a href="#layers" class="hover:text-[#F5F0E4] transition-colors">Wildfire Fuel Moisture</a></li>
+            <li><a href="#layers" class="hover:text-[#F5F0E4] transition-colors">Atmospheric Inversion</a></li>
+            <li><a href="#layers" class="hover:text-[#F5F0E4] transition-colors">CMIP6 Climate Baselines</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <p class="font-mono uppercase font-semibold text-[#E7DCC4]">Data Sources</p>
+          <ul class="space-y-2">
+            <li><a href="#satellite" class="hover:text-[#F5F0E4] transition-colors">ESA Sentinel-2</a></li>
+            <li><a href="#satellite" class="hover:text-[#F5F0E4] transition-colors">NASA Landsat-9</a></li>
+            <li><a href="#satellite" class="hover:text-[#F5F0E4] transition-colors">Copernicus CAMS</a></li>
+            <li><a href="#satellite" class="hover:text-[#F5F0E4] transition-colors">USGS Gauges</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <p class="font-mono uppercase font-semibold text-[#E7DCC4]">Enterprise</p>
+          <ul class="space-y-2">
+            <li><button onclick="openDemoModal()" class="hover:text-[#F5F0E4] transition-colors text-left">API Documentation</button></li>
+            <li><button onclick="openDemoModal()" class="hover:text-[#F5F0E4] transition-colors text-left">GIS Webhooks</button></li>
+            <li><button onclick="openDemoModal()" class="hover:text-[#F5F0E4] transition-colors text-left">Emergency Dispatch</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-[#F5F0E4]/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-[#F5F0E4]/50">
+        <p>© 2026 GeoPulse Environmental Intelligence Inc. All rights reserved.</p>
+        <p>Model outputs are advisory predictions synthesized for infrastructure planning.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DEMO MODAL -->
+  <div id="demoModal" class="fixed inset-0 z-50 bg-[#24261F]/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-[#F5F0E4] rounded-3xl border border-[#24261F]/20 max-w-md w-full p-8 shadow-2xl relative space-y-6">
+      <button onclick="closeDemoModal()" class="absolute top-5 right-5 text-[#24261F]/60 hover:text-[#24261F] text-xl font-bold p-1">
+        ✕
+      </button>
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#B5654A]/15 text-[#8F4C36] font-mono text-[10px] font-bold uppercase mb-2">
+          Satellite Stream Portal
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-[#24261F]">Request GeoPulse Telemetry</h3>
+        <p class="text-xs text-[#24261F]/70 mt-1">Connect your watershed, municipal sensor feed, or research grid to Terra's neural engine.</p>
+      </div>
+
+      <form onsubmit="handleDemoSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono uppercase text-[#24261F]/70 mb-1">Organization / Agency</label>
+          <input type="text" required placeholder="e.g. Regional Water Authority" class="w-full px-4 py-2.5 rounded-xl border border-[#24261F]/20 bg-[#FAF7F0] text-sm focus:outline-none focus:border-[#B5654A]">
+        </div>
+        <div>
+          <label class="block text-xs font-mono uppercase text-[#24261F]/70 mb-1">Work Email</label>
+          <input type="email" required placeholder="director@agency.gov" class="w-full px-4 py-2.5 rounded-xl border border-[#24261F]/20 bg-[#FAF7F0] text-sm focus:outline-none focus:border-[#B5654A]">
+        </div>
+        <button type="submit" class="w-full bg-[#B5654A] text-[#F5F0E4] py-3 rounded-xl font-medium text-sm hover:bg-[#8F4C36] transition-colors shadow-md">
+          Generate Telemetry Key
+        </button>
+      </form>
+      <div id="modalSuccess" class="hidden text-center p-4 bg-emerald-100 border border-emerald-300 rounded-xl text-emerald-800 text-xs font-mono">
+        ✓ Request dispatched. Credentials will be activated shortly.
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+
+</body>
+</html>

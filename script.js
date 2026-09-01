@@ -118,10 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const activeChip = document.querySelector('.layer-chip.active');
       const activeLayerKey = activeChip ? activeChip.dataset.layer : 'flood';
       const baseScore = layerData[activeLayerKey].score;
-      
+
       const drift = Math.round((year - 2026) * 0.95);
       const computedScore = Math.max(5, Math.min(99, baseScore + drift));
-      
+
       if (scoreEl) scoreEl.textContent = computedScore;
     });
   }

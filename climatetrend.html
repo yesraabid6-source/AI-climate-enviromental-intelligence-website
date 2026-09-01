@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Climate Trend Analysis — GeoPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="output.css">
+</head>
+<body class="font-sans text-[#24261F] antialiased bg-[#F5F0E4] overflow-x-hidden selection:bg-[#B5654A] selection:text-[#F5F0E4]">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#F5F0E4]/95 backdrop-blur-md border-b border-[#24261F]/10 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-9 h-9 flex items-center justify-center bg-[#5C6B4F]/10 rounded-full border border-[#5C6B4F]/20 transition-transform duration-500 group-hover:scale-105">
+          <svg width="24" height="24" viewBox="0 0 30 30" class="shrink-0 transition-transform duration-500 group-hover:rotate-90">
+            <circle cx="15" cy="15" r="13" fill="none" stroke="#5C6B4F" stroke-width="1.8" opacity="0.6"/>
+            <circle cx="15" cy="15" r="8" fill="none" stroke="#5C6B4F" stroke-width="1.8" opacity="0.85"/>
+            <circle cx="15" cy="15" r="4" fill="#B5654A"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-2xl font-bold tracking-tight text-[#24261F] leading-none">GeoPulse</span>
+          <span class="font-mono text-[9px] uppercase tracking-widest text-[#3E4A36] font-semibold mt-0.5">Earth Intel</span>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-[#24261F]/80">
+        <a href="predication.html" class="hover:text-[#B5654A] transition-colors py-1">Overview</a>
+        <a href="flood risk.html" class="hover:text-[#B5654A] transition-colors py-1">Flood Risk</a>
+        <a href="wildfirerisk.html" class="hover:text-[#B5654A] transition-colors py-1">Wildfire Risk</a>
+        <a href="airquality.html" class="hover:text-[#B5654A] transition-colors py-1">Air Quality</a>
+      </nav>
+      <div class="hidden sm:flex items-center gap-3 shrink-0">
+        <a href="index.html#map" class="text-sm font-medium bg-[#24261F] text-[#F5F0E4] px-5 py-2 rounded-full hover:bg-[#3E4A36] hover:shadow-md transition-all duration-300">
+          Explore Map
+        </a>
+      </div>
+      <button id="menuBtn" class="lg:hidden p-2.5 rounded-xl text-[#24261F] hover:bg-[#24261F]/5 focus:outline-none transition-colors" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#24261F]/10 bg-[#F5F0E4] px-6 py-5 shadow-2xl transition-all duration-300">
+      <div class="flex flex-col gap-4 text-base font-medium">
+        <a href="environmental-prediction.html" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">Overview</a>
+        <a href="flood-risk-modeling.html" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">Flood Risk</a>
+        <a href="wildfire-risk-analysis.html" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">Wildfire Risk</a>
+        <a href="air-quality-prediction.html" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">Air Quality</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative pt-36 pb-20 md:pt-44 md:pb-24 overflow-hidden contour-bg">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 relative">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#7C8A6A]/15 border border-[#7C8A6A]/30">
+            <span class="w-2 h-2 rounded-full bg-[#7C8A6A] animate-ping"></span>
+            <p class="font-mono text-xs uppercase font-semibold text-[#3E4A36] tracking-wider">Climate Trend Analysis</p>
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-tight text-[#24261F] font-semibold">
+            Thirty years of baseline,<br class="hidden sm:block">
+            <span class="italic text-[#B5654A] font-normal">read against today.</span>
+          </h1>
+          <p class="text-lg text-[#24261F]/75 max-w-2xl leading-relaxed font-normal">
+            CMIP6 ensemble models trace temperature drift, precipitation shift, and drought frequency across every monitored watershed from 2020 through 2050.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="index.html#trends" class="bg-[#3E4A36] text-[#F5F0E4] px-7 py-3.5 rounded-full text-sm font-medium hover:bg-[#2C3527] transition-all duration-300 shadow-md inline-flex items-center gap-2">
+              <span>View trend chart</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="pt-8 border-t border-[#24261F]/15 grid grid-cols-3 gap-6">
+            <div>
+              <p class="font-serif text-3xl font-bold text-[#3E4A36]">30 yr</p>
+              <p class="text-xs font-mono text-[#24261F]/65 mt-1">rolling baseline</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-[#B5654A]">+2.5°</p>
+              <p class="text-xs font-mono text-[#24261F]/65 mt-1">projected anomaly by 2035</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-[#3E4A36]">SSP2-4.5</p>
+              <p class="text-xs font-mono text-[#24261F]/65 mt-1">emissions scenario</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden border border-[#24261F]/15 bg-[#24261F] text-[#F5F0E4] shadow-2xl p-6 space-y-4">
+            <p class="font-mono text-[10px] uppercase text-[#E7DCC4]/70 tracking-widest">Sundari Basin Climate Horizon</p>
+            <svg viewBox="0 0 400 200" class="w-full h-auto">
+              <g stroke="#F5F0E4" stroke-opacity="0.1" stroke-dasharray="2 2">
+                <line x1="20" y1="20" x2="380" y2="20"/>
+                <line x1="20" y1="90" x2="380" y2="90"/>
+                <line x1="20" y1="160" x2="380" y2="160"/>
+              </g>
+              <path d="M20,145 C90,138 130,128 170,115 C210,100 240,95 280,75 C320,55 350,40 380,15" fill="none" stroke="#B5654A" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M20,130 C90,120 130,105 170,115 C210,125 240,100 280,108 C320,116 350,90 380,98" fill="none" stroke="#7C8A6A" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+            </svg>
+            <div class="flex justify-between text-[10px] font-mono text-[#F5F0E4]/50">
+              <span>1995</span><span>2010</span><span>2025</span><span>2035*</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contour-divider"></div>
+
+  <!-- HOW IT WORKS -->
+  <section class="bg-[#F5F0E4] py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-14">
+        <p class="font-mono text-xs uppercase font-semibold text-[#3E4A36] tracking-wider mb-3">How the model reads a baseline</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-[#24261F] font-semibold leading-tight">
+          Two curves, one clearer picture.
+        </h2>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 p-6 space-y-3">
+          <span class="w-3.5 h-3.5 rounded-full bg-[#B5654A] inline-block"></span>
+          <h3 class="font-serif text-lg font-bold text-[#24261F]">Temperature anomaly curve</h3>
+          <p class="text-sm text-[#24261F]/70 leading-relaxed">Degrees Celsius above the 1990–2020 regional baseline mean, tracked and projected forward.</p>
+        </div>
+        <div class="bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 p-6 space-y-3">
+          <span class="w-3.5 h-3.5 rounded-full bg-[#5C6B4F] inline-block"></span>
+          <h3 class="font-serif text-lg font-bold text-[#24261F]">Precipitation variance index</h3>
+          <p class="text-sm text-[#24261F]/70 leading-relaxed">Standard deviation of runoff volume and storm frequency, showing how erratic rainfall has become.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#24261F] text-[#F5F0E4]/60 py-16 border-t border-[#F5F0E4]/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-12">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+        <div class="col-span-2 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <svg width="26" height="26" viewBox="0 0 30 30">
+              <circle cx="15" cy="15" r="13" fill="none" stroke="#8A9578" stroke-width="1.4" opacity="0.5"/>
+              <circle cx="15" cy="15" r="5" fill="none" stroke="#B5654A" stroke-width="1.6"/>
+            </svg>
+            <span class="font-serif text-2xl font-bold text-[#F5F0E4]">GeoPulse</span>
+          </div>
+          <p class="text-xs text-[#F5F0E4]/60 max-w-sm leading-relaxed">
+            Pioneering next-generation environmental intelligence, predictive hydrogeology, and orbital climate modeling for resilient infrastructure.
+          </p>
+        </div>
+        <div class="space-y-3 text-xs">
+          <p class="font-mono uppercase font-semibold text-[#E7DCC4]">Hazard Engines</p>
+          <ul class="space-y-2">
+            <li><a href="flood-risk-modeling.html" class="hover:text-[#F5F0E4] transition-colors">Flood Risk Modeling</a></li>
+            <li><a href="wildfire-risk-analysis.html" class="hover:text-[#F5F0E4] transition-colors">Wildfire Risk Analysis</a></li>
+            <li><a href="air-quality-prediction.html" class="hover:text-[#F5F0E4] transition-colors">Air Quality Prediction</a></li>
+            <li><a href="climate-trend-analysis.html" class="hover:text-[#F5F0E4] transition-colors">Climate Trend Analysis</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-[#F5F0E4]/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-[#F5F0E4]/50">
+        <p>© 2026 GeoPulse Environmental Intelligence Inc. All rights reserved.</p>
+        <p>Model outputs are advisory predictions synthesized for infrastructure planning.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

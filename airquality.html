@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air-Quality Prediction — GeoPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="output.css">
+</head>
+<body class="font-sans text-[#24261F] antialiased bg-[#F5F0E4] overflow-x-hidden selection:bg-[#B5654A] selection:text-[#F5F0E4]">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#F5F0E4]/95 backdrop-blur-md border-b border-[#24261F]/10 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-9 h-9 flex items-center justify-center bg-[#5C6B4F]/10 rounded-full border border-[#5C6B4F]/20 transition-transform duration-500 group-hover:scale-105">
+          <svg width="24" height="24" viewBox="0 0 30 30" class="shrink-0 transition-transform duration-500 group-hover:rotate-90">
+            <circle cx="15" cy="15" r="13" fill="none" stroke="#5C6B4F" stroke-width="1.8" opacity="0.6"/>
+            <circle cx="15" cy="15" r="8" fill="none" stroke="#5C6B4F" stroke-width="1.8" opacity="0.85"/>
+            <circle cx="15" cy="15" r="4" fill="#B5654A"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-2xl font-bold tracking-tight text-[#24261F] leading-none">GeoPulse</span>
+          <span class="font-mono text-[9px] uppercase tracking-widest text-[#3E4A36] font-semibold mt-0.5">Earth Intel</span>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-[#24261F]/80">
+        <a href="predication.html" class="hover:text-[#B5654A] transition-colors py-1">Overview</a>
+        <a href="flood risk.html" class="hover:text-[#B5654A] transition-colors py-1">Flood Risk</a>
+        <a href="wildfirerisk.html" class="hover:text-[#B5654A] transition-colors py-1">Wildfire Risk</a>
+        <a href="climatetrend.html" class="hover:text-[#B5654A] transition-colors py-1">Climate Trends</a>
+      </nav>
+      <div class="hidden sm:flex items-center gap-3 shrink-0">
+        <a href="index.html#map" class="text-sm font-medium bg-[#24261F] text-[#F5F0E4] px-5 py-2 rounded-full hover:bg-[#3E4A36] hover:shadow-md transition-all duration-300">
+          Explore Map
+        </a>
+      </div>
+      <button id="menuBtn" class="lg:hidden p-2.5 rounded-xl text-[#24261F] hover:bg-[#24261F]/5 focus:outline-none transition-colors" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#24261F]/10 bg-[#F5F0E4] px-6 py-5 shadow-2xl transition-all duration-300">
+      <div class="flex flex-col gap-4 text-base font-medium">
+        <a href="environmental-prediction.html" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">Overview</a>
+        <a href="flood-risk-modeling.html" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">Flood Risk</a>
+        <a href="wildfire-risk-analysis.html" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">Wildfire Risk</a>
+        <a href="climate-trend-analysis.html" class="mobile-nav-link text-[#24261F] hover:text-[#B5654A] py-1">Climate Trends</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative pt-36 pb-20 md:pt-44 md:pb-24 overflow-hidden contour-bg">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 relative">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A8B268]/15 border border-[#A8B268]/30">
+            <span class="w-2 h-2 rounded-full bg-[#A8B268] animate-ping"></span>
+            <p class="font-mono text-xs uppercase font-semibold text-[#3E4A36] tracking-wider">Air Quality Prediction</p>
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-tight text-[#24261F] font-semibold">
+            See what's coming<br class="hidden sm:block">
+            <span class="italic text-[#5C6B4F] font-normal">in the next breath.</span>
+          </h1>
+          <p class="text-lg text-[#24261F]/75 max-w-2xl leading-relaxed font-normal">
+            Optical particulate detection, atmospheric inversion physics, and wind drift modeling forecast harmful PM2.5 and ozone concentrations up to 48 hours in advance.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="index.html#map" class="bg-[#5C6B4F] text-[#F5F0E4] px-7 py-3.5 rounded-full text-sm font-medium hover:bg-[#3E4A36] transition-all duration-300 shadow-md inline-flex items-center gap-2">
+              <span>View air quality layer on map</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="pt-8 border-t border-[#24261F]/15 grid grid-cols-3 gap-6">
+            <div>
+              <p class="font-serif text-3xl font-bold text-[#5C6B4F]">48h</p>
+              <p class="text-xs font-mono text-[#24261F]/65 mt-1">forecast window</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-[#3E4A36]">41</p>
+              <p class="text-xs font-mono text-[#24261F]/65 mt-1">monitored airsheds</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-[#B5654A]">154</p>
+              <p class="text-xs font-mono text-[#24261F]/65 mt-1">current AQI (unhealthy)</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden border border-[#24261F]/15 bg-[#24261F] text-[#F5F0E4] shadow-2xl">
+            <div class="relative h-80 sm:h-96 w-full overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80" alt="Atmospheric haze and particulate" class="w-full h-full object-cover opacity-80"/>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#24261F] via-[#24261F]/40 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-[#24261F]/85 backdrop-blur-md border border-[#F5F0E4]/15 space-y-2">
+                <div class="flex items-center justify-between text-xs font-mono">
+                  <span class="text-[#E7DCC4]/70">Valley Sector Inversion</span>
+                  <span class="text-[#B5654A] font-bold">AQI: 154</span>
+                </div>
+                <div class="w-full bg-[#F5F0E4]/10 rounded-full h-1.5 overflow-hidden">
+                  <div class="bg-[#B5654A] h-full w-[62%] rounded-full"></div>
+                </div>
+                <div class="flex justify-between text-[10px] font-mono text-[#F5F0E4]/50 pt-0.5">
+                  <span>PM2.5 trapped below 400m</span>
+                  <span>Wind: &lt; 2 kt</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contour-divider"></div>
+
+  <!-- HOW IT WORKS -->
+  <section class="bg-[#F5F0E4] py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl mb-14">
+        <p class="font-mono text-xs uppercase font-semibold text-[#3E4A36] tracking-wider mb-3">How the model reads an airshed</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-[#24261F] font-semibold leading-tight">
+          Three inputs, one air quality forecast.
+        </h2>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 p-6 space-y-3">
+          <h3 class="font-serif text-lg font-bold text-[#24261F]">Optical particulate detection</h3>
+          <p class="text-sm text-[#24261F]/70 leading-relaxed">Orbital spectrometry measures fine particulate concentration across the atmospheric column.</p>
+        </div>
+        <div class="bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 p-6 space-y-3">
+          <h3 class="font-serif text-lg font-bold text-[#24261F]">Inversion layer physics</h3>
+          <p class="text-sm text-[#24261F]/70 leading-relaxed">Temperature inversion caps trap pollutants near the surface — the model tracks when and where these caps form.</p>
+        </div>
+        <div class="bg-[#FAF7F0] rounded-2xl border border-[#24261F]/10 p-6 space-y-3">
+          <h3 class="font-serif text-lg font-bold text-[#24261F]">Wind drift forecasting</h3>
+          <p class="text-sm text-[#24261F]/70 leading-relaxed">Regional wind patterns project how aerosols will disperse or accumulate over the next two days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#24261F] text-[#F5F0E4]/60 py-16 border-t border-[#F5F0E4]/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-12">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+        <div class="col-span-2 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <svg width="26" height="26" viewBox="0 0 30 30">
+              <circle cx="15" cy="15" r="13" fill="none" stroke="#8A9578" stroke-width="1.4" opacity="0.5"/>
+              <circle cx="15" cy="15" r="5" fill="none" stroke="#B5654A" stroke-width="1.6"/>
+            </svg>
+            <span class="font-serif text-2xl font-bold text-[#F5F0E4]">GeoPulse</span>
+          </div>
+          <p class="text-xs text-[#F5F0E4]/60 max-w-sm leading-relaxed">
+            Pioneering next-generation environmental intelligence, predictive hydrogeology, and orbital climate modeling for resilient infrastructure.
+          </p>
+        </div>
+        <div class="space-y-3 text-xs">
+          <p class="font-mono uppercase font-semibold text-[#E7DCC4]">Hazard Engines</p>
+          <ul class="space-y-2">
+            <li><a href="flood-risk-modeling.html" class="hover:text-[#F5F0E4] transition-colors">Flood Risk Modeling</a></li>
+            <li><a href="wildfire-risk-analysis.html" class="hover:text-[#F5F0E4] transition-colors">Wildfire Risk Analysis</a></li>
+            <li><a href="air-quality-prediction.html" class="hover:text-[#F5F0E4] transition-colors">Air Quality Prediction</a></li>
+            <li><a href="climate-trend-analysis.html" class="hover:text-[#F5F0E4] transition-colors">Climate Trend Analysis</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-[#F5F0E4]/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-[#F5F0E4]/50">
+        <p>© 2026 GeoPulse Environmental Intelligence Inc. All rights reserved.</p>
+        <p>Model outputs are advisory predictions synthesized for infrastructure planning.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
